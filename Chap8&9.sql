@@ -7,3 +7,13 @@ Database:    sakila
 ================================================================================
 */
 
+-- Query 1.A: Generate a new lowercase userid for all customers
+
+SELECT 
+    customer_id,
+    first_name,
+    last_name,
+    LOWER(CONCAT(LEFT(first_name, 2), '_', LEFT(last_name, 5), customer_id)) AS userid
+FROM 
+    customer;
+
