@@ -66,4 +66,35 @@ FROM
 WHERE 
     r.return_date IS NULL;
 
+-- Query 3.B: Adjusted due dates falling on a weekend (Saturday +2 days, Sunday +1 day) using Query 3.A as a subquery
+
+SELECT 
+    sub.*,
+    CASE sub.due_date_dow
+        WHEN 7 THEN DATE_ADD(sub.due_date, INTERVAL 2 DAY) -- Saturday
+        WHEN 1 THEN DATE_ADD(sub.due_date, INTERVAL 1 DAY) -- Sunday
+        ELSE sub.due_date
+    END AS new_due_date
+FROM 
+    (
+        SELECT 
+            r.rental_id,
+            r.customer_id,
+            r.rental_date,
+            f.rental_duration,
+            DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY) AS due_date,
+            DAYOFWEEK(DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY)) AS due_date_dow
+        FROM 
+            rental AS r
+            INNER JOIN inventory AS i 
+                ON r.inventory_id = i.inventory_id
+            INNER JOIN film AS f 
+                ON i.film_id = f.film_id
+        WHERE 
+            r.return_date IS NULL
+    ) AS sub
+WHERE 
+    sub.due_date_dow IN (1, 7)
+ORDER BY 
+    sub.rental_id;
 
