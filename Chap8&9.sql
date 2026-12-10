@@ -47,3 +47,23 @@ FROM
     rental
 ORDER BY 
     rental_date;
+
+-- Query 3.A: Calculated the original due date and day of week for all unreturned rentals
+
+SELECT 
+    r.rental_id,
+    r.customer_id,
+    r.rental_date,
+    f.rental_duration,
+    DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY) AS due_date,
+    DAYOFWEEK(DATE_ADD(r.rental_date, INTERVAL f.rental_duration DAY)) AS due_date_dow
+FROM 
+    rental AS r
+    INNER JOIN inventory AS i 
+        ON r.inventory_id = i.inventory_id
+    INNER JOIN film AS f 
+        ON i.film_id = f.film_id
+WHERE 
+    r.return_date IS NULL;
+
+
