@@ -17,3 +17,21 @@ SELECT
 FROM 
     customer;
 
+-- Query 1.B: Generate a new company email using Query 1.A as an inline view
+
+SELECT 
+    sub.*,
+    CONCAT(sub.userid, '@sakila.org') AS new_email
+FROM 
+    (
+        SELECT 
+            customer_id,
+            first_name,
+            last_name,
+            LOWER(CONCAT(LEFT(first_name, 2), '_', LEFT(last_name, 5), customer_id)) AS userid
+        FROM 
+            customer
+    ) AS sub
+ORDER BY 
+    sub.first_name, 
+    sub.last_name;
