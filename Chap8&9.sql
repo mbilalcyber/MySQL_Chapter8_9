@@ -35,3 +35,15 @@ FROM
 ORDER BY 
     sub.first_name, 
     sub.last_name;
+
+-- Query 2: Display rental quarter, week and formatted 12 hour time sorted by rental date
+
+SELECT 
+    rental_date,
+    QUARTER(rental_date) AS rental_quarter,
+    WEEK(rental_date) AS rental_week,
+    TIME_FORMAT(rental_date, '%l:%i %p') AS rental_time
+FROM 
+    rental
+ORDER BY 
+    rental_date;
